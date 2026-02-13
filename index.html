@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VALENTINE BUCIN CHAOS 💘</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+font-family:'Poppins',sans-serif;
+background:black;
+overflow:hidden;
+height:100vh;
+color:white;
+cursor:pointer;
+}
+
+/* START SCREEN */
+#startScreen{
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(45deg,#ff1493,#ff69b4);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+z-index:999;
+transition:transform 0.2s;
+}
+
+#startText{font-size:26px;}
+#counter{margin-top:20px;font-size:20px;}
+
+/* SLIDES */
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+opacity:0;
+transition:opacity 1s ease;
+}
+
+.slide.active{opacity:1;}
+
+.photo{
+position:relative;
+width:250px;
+height:350px;
+border-radius:30px;
+overflow:hidden;
+animation:wiggle 2s infinite;
+box-shadow:0 0 30px hotpink;
+}
+
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* LOVE FRAME */
+.photo::before{
+content:"💘💖💞💗💓💘💖💞";
+position:absolute;
+width:100%;
+text-align:center;
+top:-30px;
+font-size:22px;
+animation:spin 6s linear infinite;
+}
+
+@keyframes spin{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+@keyframes wiggle{
+0%,100%{transform:rotate(-2deg);}
+50%{transform:rotate(2deg);}
+}
+
+.text{
+margin-top:20px;
+font-size:22px;
+text-shadow:0 0 15px pink;
+}
+
+/* ENDING */
+.ending{
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(45deg,#ff1493,#ff69b4,#ff1493);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+opacity:0;
+pointer-events:none;
+transition:opacity 1s ease;
+overflow:hidden;
+}
+
+.ending.show{
+opacity:1;
+pointer-events:auto;
+animation:bgFlash 0.4s infinite alternate;
+}
+
+@keyframes bgFlash{
+from{filter:hue-rotate(0deg);}
+to{filter:hue-rotate(40deg);}
+}
+
+.big{
+font-size:35px;
+animation:shakeBig 0.5s infinite alternate;
+text-shadow:0 0 20px white;
+}
+
+@keyframes shakeBig{
+from{transform:rotate(-5deg) scale(1);}
+to{transform:rotate(5deg) scale(1.1);}
+}
+
+/* EFFECTS */
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-150px);opacity:0;}
+}
+
+@keyframes explode{
+0%{transform:scale(0.5);}
+50%{transform:scale(2);}
+100%{transform:scale(0);opacity:0;}
+}
+
+@keyframes shakeScreen{
+0%{transform:translateX(0);}
+25%{transform:translateX(-10px);}
+50%{transform:translateX(10px);}
+75%{transform:translateX(-10px);}
+100%{transform:translateX(0);}
+}
+
+.hint{
+position:absolute;
+bottom:20px;
+width:100%;
+text-align:center;
+font-size:14px;
+opacity:0.7;
+}
+</style>
+</head>
+
+<body onclick="handleClick()">
+
+<div id="startScreen">
+<h1 id="startText">Klik 20x dulu baru boleh lihat 😈💘</h1>
+<p id="counter">Klik: 0 / 20</p>
+</div>
+
+<!-- SLIDES -->
+<div class="slide">
+<div class="photo"><img src="aurel1.jpg"></div>
+<div class="text">Happy Valentine Aurel 💘</div>
+</div>
+
+<div class="slide">
+<div class="photo"><img src="aurel2.jpg"></div>
+<div class="text">Kamu gemes banget 😭💖</div>
+</div>
+
+<div class="slide">
+<div class="photo"><img src="aurel3.jpg"></div>
+<div class="text">Senyummu bikin meleleh 🥹💕</div>
+</div>
+
+<div class="slide">
+<div class="photo"><img src="aurel4.jpg"></div>
+<div class="text">Semoga selalu bahagia 💥💘</div>
+</div>
+
+<div class="ending" id="ending">
+<div class="big">AAAA HAPPY VALENTINE AUREL 💘💘💘😭</div>
+</div>
+
+<div class="hint">Klik layar 💌</div>
+
+<audio autoplay loop>
+<source src="bergemasampaiselamanya.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let clickCount=0;
+let requiredClicks=20;
+let slides=document.querySelectorAll('.slide');
+let current=0;
+let started=false;
+
+let messages=[
+"Kurang 😏","Tambah lagi 😜","Masih kurang 😭","Serius cuma segitu? 🤨",
+"Tambah dong 💘","HAHA belum cukup 😈","Klik lagi dong 🥹","Gas terus 💞",
+"Sedikit lagi 😆","Belum 20 😜","Ayo ayoo 😭","Tambah lagi 💖",
+"Masih kurang bucin 😏","Klik lagi 😆","Almostttt 💘",
+"Dikit lagi 🥹","Gas terus 😈","Hampirrr 💕",
+"1 lagi nih 😭","OKE SIAPPP 💥"
+];
+
+let stickers=["🐰","🐻","🐼","🧸","💖","💘","💞","💕","😍","🥰","✨"];
+
+function handleClick(){
+
+if(!started){
+
+clickCount++;
+document.getElementById("counter").innerText="Klik: "+clickCount+" / 20";
+document.getElementById("startText").innerText=
+messages[Math.min(clickCount-1,messages.length-1)];
+
+spawnSticker();
+spawnHearts();
+screenShake();
+popEffect();
+
+if(clickCount>=requiredClicks){
+startShow();
+}
+
+}else{
+nextSlide();
+}
+
+}
+
+function spawnSticker(){
+for(let i=0;i<5;i++){
+let s=document.createElement("div");
+s.innerHTML=stickers[Math.floor(Math.random()*stickers.length)];
+s.style.position="absolute";
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+s.style.fontSize="35px";
+s.style.animation="floatUp 2s forwards";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),2000);
+}
+}
+
+function spawnHearts(){
+for(let i=0;i<5;i++){
+let h=document.createElement("div");
+h.innerHTML="💘";
+h.style.position="absolute";
+h.style.left=Math.random()*100+"%";
+h.style.top=Math.random()*100+"%";
+h.style.fontSize="25px";
+h.style.animation="explode 1s forwards";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1000);
+}
+}
+
+function screenShake(){
+document.body.style.animation="shakeScreen 0.3s";
+setTimeout(()=>{document.body.style.animation="";},300);
+}
+
+function popEffect(){
+document.getElementById("startScreen").style.transform="scale(1.1)";
+setTimeout(()=>{
+document.getElementById("startScreen").style.transform="scale(1)";
+},150);
+}
+
+function startShow(){
+started=true;
+document.getElementById("startScreen").style.display="none";
+slides[0].classList.add("active");
+}
+
+function nextSlide(){
+if(current<slides.length-1){
+slides[current].classList.remove("active");
+current++;
+slides[current].classList.add("active");
+}else{
+showEnding();
+}
+}
+
+function showEnding(){
+document.getElementById("ending").classList.add("show");
+
+let emojis=["💘","💖","💞","💕","🥰","😍","🐰","🐻"];
+for(let i=0;i<80;i++){
+let e=document.createElement("div");
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+e.style.position="absolute";
+e.style.left=Math.random()*100+"%";
+e.style.fontSize="30px";
+e.style.animation="floatUp 3s forwards";
+document.body.appendChild(e);
+}
+}
+</script>
+
+</body>
+</html>
