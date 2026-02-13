@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aurel Eren Cya 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff4e8b, #ff99c8);
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+.container {
+    position: relative;
+    top: 20vh;
+}
+
+h1 {
+    font-size: 35px;
+    animation: heartbeat 1s infinite;
+}
+
+#typing {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yes {
+    background: white;
+    color: #ff4e8b;
+}
+
+#no {
+    background: black;
+    color: white;
+    position: relative;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Valentine 💕</h1>
+    <h2>Aurel Eren Cya ❤️</h2>
+    <div id="typing"></div>
+
+    <button id="yes" onclick="accepted()">Terima 💖</button>
+    <button id="no">Tolak 🙈</button>
+
+    <!-- Lagu Nadif (ganti VIDEO_ID nanti) -->
+    <iframe width="300" height="170"
+        src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&loop=1"
+        frameborder="0"
+        allow="autoplay">
+    </iframe>
+
+</div>
+
+<script>
+const text = "Kamu mau jadi valentine aku selamanya nggak? 💌";
+let i = 0;
+
+function typing() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 60);
+    }
+}
+typing();
+
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * 80 + "vw";
+    noBtn.style.top = Math.random() * 80 + "vh";
+});
+
+function accepted() {
+    alert("Sekarang Aurel resmi jadi Valentine aku 💖✨");
+}
+
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}, 300);
+</script>
+
+</body>
+</html>
